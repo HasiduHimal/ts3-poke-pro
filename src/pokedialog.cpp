@@ -14,6 +14,7 @@
 #include <QSettings>
 #include <QMessageBox>
 #include "teamspeak/public_errors.h"
+#include "teamspeak/public_rare_definitions.h"
 
 PokeDialog::PokeDialog(
     const TS3Functions* funcs,
