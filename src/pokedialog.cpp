@@ -166,6 +166,9 @@ void PokeDialog::loadSettings() {
     m_autoPokeMsgEdit->setText(settings.value("autoPokeMsg", "Welcome {name}!").toString());
     m_autoReplyCheck->setChecked(settings.value("autoReplyEnabled", false).toBool());
     m_autoReplyMsgEdit->setText(settings.value("autoReplyMsg", "Auto-reply: I'm currently busy.").toString());
+
+    m_countSpin->setValue(settings.value("lastCount", 1).toInt());
+    m_delaySpin->setValue(settings.value("lastDelay", 0).toInt());
 }
 
 void PokeDialog::saveHistory(const QString& msg) {
@@ -283,6 +286,10 @@ void PokeDialog::onStartClicked() {
     m_activeMessage = m_messageEdit->text();
     m_totalRounds = m_countSpin->value();
     m_currentRound = 0;
+
+    QSettings settings("PokeProPlugin", "TS3PokePro");
+    settings.setValue("lastCount", m_totalRounds);
+    settings.setValue("lastDelay", m_delaySpin->value());
 
     saveHistory(m_activeMessage);
 
